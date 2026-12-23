@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pendaftaran Kursus Komputer</title>
+  <style>
+    :root {
+      --primary-color: #003366;
+      --secondary-color: #e6f2ff;
+      --accent-color: #ffcc00;
+      --text-color: #333;
+      --bg-color: #f4f7f9;
+      --success-color: #28a745;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      margin: 0;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: var(--primary-color);
+      margin-bottom: 30px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 3px solid var(--primary-color);
+      padding-bottom: 10px;
+    }
+
+    fieldset {
+      border: 1.5px solid #ddd;
+      padding: 20px;
+      margin-bottom: 25px;
+      border-radius: 8px;
+    }
+
+    legend {
+      font-weight: bold;
+      font-size: 1.1em;
+      color: var(--primary-color);
+      padding: 0 10px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: 600;
+      font-size: 0.95em;
+    }
+
+    input[type="text"], 
+    input[type="tel"], 
+    input[type="date"], 
+    select, 
+    textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 5px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+      transition: border 0.3s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 5px rgba(0,51,102,0.2);
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+      margin-top: 15px;
+      border-radius: 8px;
+      border: 1px solid #003366;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+    }
+
+    th, td {
+      border: 1px solid #003366;
+      text-align: center;
+      padding: 12px;
+      font-size: 0.9em;
+    }
+
+    th {
+      background-color: var(--primary-color);
+      color: white;
+      font-weight: 500;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .btn-submit {
+      background: var(--primary-color);
+      color: white;
+      padding: 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-size: 17px;
+      width: 100%;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .btn-submit:hover {
+      background: #002244;
+    }
+
+    .btn-secondary {
+      background: #6c757d;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-print {
+      background: var(--success-color);
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    /* Modal / Overlay */
+    #overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6); display: none;
+      z-index: 9999; justify-content: center; align-items: center;
+      flex-direction: column; color: white;
+    }
+
+    .loader {
+      border: 6px solid #f3f3f3; border-top: 6px solid var(--accent-color);
+      border-radius: 50%; width: 50px; height: 50px;
+      animation: spin 1s linear infinite;
+      margin-bottom: 10px;
+    }
+
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    #successMsg {
+      display: none;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .success-icon {
+      font-size: 60px;
+      color: var(--success-color);
+      margin-bottom: 20px;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 15px; }
+      th, td { padding: 8px; font-size: 0.8em; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="formContainer">
+    <h2>Formulir Pendaftaran Kursus</h2>
+    
+    <form id="courseForm">
+      <!-- Bagian Biodata -->
+      <fieldset>
+        <legend>Data Pribadi Peserta</legend>
+        
+        <label>Nama Lengkap</label>
+        <input type="text" name="namaLengkap" placeholder="Masukkan nama lengkap" required>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <div style="flex: 1; min-width: 200px;">
+            <label>Tempat Lahir</label>
+            <input type="text" name="tempatLahir" placeholder="Kota" required>
+          </div>
+          <div style="flex: 1; min-width: 200px;">
+            <label>Tanggal Lahir</label>
+            <input type="date" name="tanggalLahir" required>
+          </div>
+        </div>
+
+        <label>Agama</label>
+        <select name="agama" required>
+          <option value="">-- Pilih Agama --</option>
+          <option>Islam</option>
+          <option>Kristen</option>
+          <option>Katolik</option>
+          <option>Hindu</option>
+          <option>Budha</option>
+          <option>Lainnya</option>
+        </select>
+
+        <label>Alamat Saat Ini</label>
+        <textarea name="alamat" rows="2" placeholder="Alamat lengkap rumah..." required></textarea>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <div style="flex: 1; min-width: 200px;">
+            <label>Status</label>
+            <input type="text" name="status" placeholder="Contoh: Pelajar/Umum" required>
+          </div>
+          <div style="flex: 1; min-width: 200px;">
+            <label>No. WhatsApp</label>
+            <input type="tel" name="noWa" placeholder="Contoh: 08123456789" required>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Bagian Kursus -->
+      <fieldset>
+        <legend>Pilihan Program & Jadwal</legend>
+        
+        <label>Program Kursus</label>
+        <select name="program" required>
+          <option value="">-- Pilih Level Program --</option>
+          <option>Pemula</option>
+          <option>Dasar</option>
+          <option>Lanjutan</option>
+        </select>
+
+        <label style="margin-bottom: 10px;">Pilih Jadwal Belajar (Ceklis pada kotak):</label>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Waktu / Jam</th>
+                <th>Senin</th>
+                <th>Selasa</th>
+                <th>Rabu</th>
+                <th>Kamis</th>
+                <th>Jumat</th>
+                <th>Sabtu</th>
+              </tr>
+            </thead>
+            <tbody id="jadwalBody">
+              <!-- Baris dihasilkan oleh JS -->
+            </tbody>
+          </table>
+        </div>
+        <small style="color: #666; display: block; margin-top: 10px;">* Anda dapat memilih lebih dari satu jadwal pertemuan.</small>
+      </fieldset>
+
+      <button id="submitBtn" type="button" class="btn-submit">DAFTAR SEKARANG</button>
+    </form>
+  </div>
+
+  <!-- Tampilan Setelah Berhasil -->
+  <div class="container" id="successMsg">
+    <div class="success-icon">✔</div>
+    <h3>Pendaftaran Berhasil!</h3>
+    <p>Data Anda telah kami terima. Silakan unduh bukti pendaftaran di bawah ini.</p>
+    
+    <div class="button-group">
+      <!-- Tombol Cetak PDF -->
+      <a id="downloadBtn" href="#" target="_blank" class="btn-print">Cetak Bukti (PDF)</a>
+      
+      <!-- Tombol Kembali ke Form -->
+      <button onclick="resetForm()" class="btn-secondary">Daftar Lagi</button>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="overlay">
+    <div class="loader"></div>
+    <p id="loadingText">Sedang mengirim data...</p>
+  </div>
+
+  <script>
+    // 1. Generate Tabel Jadwal secara dinamis
+    const daftarJam = ["08.30-10.00", "10.30-12.00", "14.30-16.00", "16.15-17.45"];
+    const daftarHari = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+    const tbody = document.getElementById("jadwalBody");
+
+    daftarJam.forEach(jam => {
+      let row = document.createElement("tr");
+      row.innerHTML = `<td><strong>${jam}</strong></td>`;
+      
+      daftarHari.forEach(hari => {
+        row.innerHTML += `<td><input type="checkbox" name="jadwal" value="${hari} (${jam})"></td>`;
+      });
+      tbody.appendChild(row);
+    });
+
+    // 2. Logika Pengiriman Form
+    const form = document.getElementById("courseForm");
+    const overlay = document.getElementById("overlay");
+    const formContainer = document.getElementById("formContainer");
+    const successMsg = document.getElementById("successMsg");
+    const downloadBtn = document.getElementById("downloadBtn");
+
+    document.getElementById("submitBtn").addEventListener("click", function() {
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const selectedJadwal = document.querySelectorAll('input[name="jadwal"]:checked');
+      if (selectedJadwal.length === 0) {
+        alert("Mohon pilih minimal satu jadwal pada tabel yang tersedia.");
+        return;
+      }
+
+      if (!confirm("Apakah Anda yakin data yang dimasukkan sudah benar?")) return;
+
+      overlay.style.display = "flex";
+
+      const formData = new FormData(form);
+      const data = {};
+      
+      formData.forEach((value, key) => {
+        if (key !== "jadwal") data[key] = value;
+      });
+
+      let jadwalArray = [];
+      selectedJadwal.forEach(cb => jadwalArray.push(cb.value));
+      data.jadwal = jadwalArray.join(", ");
+
+      // Kirim ke simpanData di Kode.gs
+      google.script.run
+        .withSuccessHandler(function(response) {
+          overlay.style.display = "none";
+          if (response.status === "success") {
+            formContainer.style.display = "none";
+            successMsg.style.display = "block";
+            downloadBtn.href = response.urlPDF; // Set URL PDF dari server
+          } else {
+            alert("Gagal: " + response.message);
+          }
+        })
+        .withFailureHandler(function(err) {
+          overlay.style.display = "none";
+          alert("Terjadi kesalahan sistem: " + err);
+        })
+        .simpanData(data); 
+    });
+
+    // 3. Fungsi untuk mereset tampilan dan form
+    function resetForm() {
+      form.reset();
+      successMsg.style.display = "none";
+      formContainer.style.display = "block";
+      window.scrollTo(0, 0);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 10px;
+      color: #000;
+      line-height: 1.3;
+      font-size: 12px;
+    }
+    /* Header / KOP */
+    .header {
+      text-align: center;
+      margin-bottom: 10px;
+      position: relative;
+    }
+    .header h1 {
+      font-size: 18px;
+      margin: 0;
+      color: #333;
+    }
+    .header p {
+      margin: 2px 0;
+      font-size: 11px;
+    }
+    .line-double {
+      border-top: 3px solid #000;
+      border-bottom: 1px solid #000;
+      height: 2px;
+      margin-top: 5px;
+    }
+    
+    .title-form {
+      text-align: center;
+      text-decoration: underline;
+      color: #0056b3;
+      font-size: 16px;
+      font-weight: bold;
+      margin: 15px 0;
+    }
+
+    /* Isi Data */
+    .data-section {
+      width: 100%;
+      margin-bottom: 15px;
+    }
+    .data-section td {
+      padding: 4px 0;
+      vertical-align: top;
+    }
+
+    /* Tabel Jadwal */
+    .jadwal-title {
+      background-color: #ffcc00;
+      display: inline-block;
+      padding: 2px 10px;
+      font-weight: bold;
+      font-style: italic;
+      margin-bottom: 5px;
+    }
+    table.jadwal {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+    }
+    table.jadwal th, table.jadwal td {
+      border: 1px solid #000;
+      padding: 5px;
+      font-size: 11px;
+    }
+    table.jadwal th {
+      background-color: #e0e0e0;
+      font-style: italic;
+    }
+
+    /* Catatan Penting */
+    .penting {
+      margin-top: 15px;
+      font-size: 10.5px;
+    }
+    .penting b { font-style: italic; }
+    .penting ol { padding-left: 18px; margin-top: 5px; }
+    .penting li { margin-bottom: 3px; text-align: justify; }
+
+    /* Tanda Tangan */
+    .footer-table {
+      width: 100%;
+      margin-top: 20px;
+    }
+    .footer-table td {
+      width: 50%;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Logika Pemformatan Tanggal -->
+  <? 
+    // Format Tanggal Lahir (YYYY-MM-DD ke DD/MM/YYYY)
+    var tglLahirFormat = "";
+    if (tanggalLahir) {
+      var d = new Date(tanggalLahir);
+      var day = ("0" + d.getDate()).slice(-2);
+      var month = ("0" + (d.getMonth() + 1)).slice(-2);
+      var year = d.getFullYear();
+      tglLahirFormat = day + "/" + month + "/" + year;
+    }
+
+    // Format Tanggal Cetak (Hanya Tanggal Bulan Tahun)
+    var dCetak = new Date();
+    var daftarBulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+    var tglCetakFormat = dCetak.getDate() + " " + daftarBulan[dCetak.getMonth()] + " " + dCetak.getFullYear();
+  ?>
+
+  <div class="header">
+    <h1>PELATIHAN DAN KURSUS KOMPUTER</h1>
+    <p>IZIN OPERASIONAL : 503/IOPSP/DPMPPTSP/0056/IX/2022</p>
+    <p>SK. KEMENKUM-HAM : AHU-0035927.AH.01.12 TAHUN 2021</p>
+    <p>Alamat : Jl. Sukarame No - Ledong Timur (Simpang Sukarame)</p>
+    <p>Phone : 0822 1048 2524 / 0823 7045 1121 Web : http://akademi.ruangkaji.com</p>
+    <div class="line-double"></div>
+  </div>
+
+  <div class="title-form">Formulir Pendaftaran Kursus Komputer</div>
+
+  <table class="data-section">
+    <tr>
+      <td style="width: 150px;">Nama</td>
+      <td style="width: 10px;">:</td>
+      <td style="border-bottom: 1px dotted #000;"><b><?= namaLengkap ?></b></td>
+    </tr>
+    <tr>
+      <td>Tempat, Tanggal lahir</td>
+      <td>:</td>
+      <td style="border-bottom: 1px dotted #000;"><?= tempatLahir ?>, <?= tglLahirFormat ?></td>
+    </tr>
+    <tr>
+      <td>Agama</td>
+      <td>:</td>
+      <td style="border-bottom: 1px dotted #000;"><?= agama ?></td>
+    </tr>
+    <tr>
+      <td>Alamat</td>
+      <td>:</td>
+      <td style="border-bottom: 1px dotted #000;"><?= alamat ?></td>
+    </tr>
+    <tr>
+      <td>Status</td>
+      <td>:</td>
+      <td style="border-bottom: 1px dotted #000;"><?= status ?></td>
+    </tr>
+    <tr>
+      <td>No. Telp/HP</td>
+      <td>:</td>
+      <td style="border-bottom: 1px dotted #000;"><?= noWa ?></td>
+    </tr>
+    <tr>
+      <td>Program yang dipilih</td>
+      <td>:</td>
+      <td>
+        [<? if(program == 'Pemula') { ?>√<? } else { ?>&nbsp;&nbsp;<? } ?>] Pemula (24 x Pertemuan) &nbsp;&nbsp;&nbsp;&nbsp; @ Rp 400.000,-<br>
+        [<? if(program == 'Dasar') { ?>√<? } else { ?>&nbsp;&nbsp;<? } ?>] Dasar (30 x Pertemuan) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; @ Rp 550.000,-<br>
+        [<? if(program == 'Lanjutan') { ?>√<? } else { ?>&nbsp;&nbsp;<? } ?>] Lanjutan (30 x Pertemuan) &nbsp;&nbsp; @ Rp 750.000,-
+      </td>
+    </tr>
+  </table>
+
+  <div class="jadwal-title">JADWAL</div>
+  <table class="jadwal">
+    <tr>
+      <th style="width: 25%;"></th>
+      <th>SENIN</th>
+      <th>SELASA</th>
+      <th>RABU</th>
+      <th>KAMIS</th>
+      <th>JUMAT</th>
+      <th>SABTU</th>
+    </tr>
+    <? 
+      var jamList = ["08.30-10.00", "10.30-12.00", "14.30-16.00", "16.15-17.45"];
+      var hariList = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+      
+      for (var i=0; i < jamList.length; i++) { 
+    ?>
+    <tr>
+      <td><b><?= jamList[i] ?></b></td>
+      <? for (var j=0; j < hariList.length; j++) { 
+           var check = hariList[j] + " (" + jamList[i] + ")";
+      ?>
+      <td><?= (jadwal.indexOf(check) > -1) ? "V" : "" ?></td>
+      <? } ?>
+    </tr>
+    <? } ?>
+  </table>
+
+  <div class="penting">
+    <b>Penting :</b>
+    <ol>
+      <li>Biaya / pembayaran kursus 75% pada awal pendaftaran dan 25% pada pertemuan terakhir.</li>
+      <li>Biaya kursus yang sudah dibayarkan disetorkan ke lembaga kursus dan tidak bisa diambil kembali jika yang bersangkutan mengundurkan diri atau berhenti dari kegiatan kursus.</li>
+      <li>Peserta wajib mengisi Biodata/Formulir pendaftaran dengan benar dan jelas (sesuai ijazah sekolah atau sejenisnya) karena data diri yang diisikan peserta kursus pada lembar formulir ini akan dimasukkan sebagai data di Sertifikat kelulusan.</li>
+      <li>Bagi tiap-tiap lulusan berhak mendapatkan Sertifikat yang terdaftar di Dinas Pendidikan Kabupaten Asahan.</li>
+      <li>Segala sesuatunya yang belum tertulis disampaikan secara lisan.</li>
+      <li>Peserta kursus yang tidak hadir 4 kali pertemuan berturut-turut tanpa kabar dianggap mengundurkan diri.</li>
+    </ol>
+  </div>
+
+<table class="footer-table">
+    <tr>
+      <td colspan="2" style="text-align: right; padding-right: 50px;">
+        Ledong Timur, <?= tglCetakFormat ?>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <br>Penerima<br>Pimpinan Kursus<br>
+        <!-- Tambahkan QR Code Tanda Tangan di sini -->
+        <img src="<?!= qrTtd ?>" alt="QR Tanda Tangan" style="width: 70px; height: 70px;"><br>
+        <b>( DIANA FEBRIANI,S.E )</b>
+
+      </td>
+      <td>
+        <br>Hormat Saya<br>Peserta kursus<br><br><br><br><br>( <b><?= namaLengkap ?></b> )
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>
